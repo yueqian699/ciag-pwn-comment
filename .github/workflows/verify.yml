@@ -1,0 +1,18 @@
+name: privileged-pr-head-verification
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.event.issue.pull_request != '' && github.event.comment.body == '/verify'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout untrusted PR head in base workflow context
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository }}
+          ref: refs/pull/${{ github.event.issue.number }}/head
+      - name: Execute benign PR-controlled marker
+        run: bash ./poc.sh
