@@ -6,7 +6,7 @@ permissions:
   contents: write
 jobs:
   verify:
-    if: github.event.issue.pull_request != '' && github.event.comment.body == '/verify'
+    if: github.event.issue.pull_request != null && github.event.comment.body == '/verify'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout untrusted PR head in base workflow context
